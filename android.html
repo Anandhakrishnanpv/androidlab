@@ -1,0 +1,1388 @@
+Currency Conversion
+-------------------------------------------------------------------------------------------------------------------------------------
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/inputAmount"
+        android:hint="Enter amount"
+        android:inputType="numberDecimal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp" />
+
+    <Spinner
+        android:id="@+id/spinnerFrom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp" />
+
+    <Spinner
+        android:id="@+id/spinnerTo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp" />
+
+    <Button
+        android:id="@+id/btnConvert"
+        android:text="Convert"
+        android:layout_marginTop="30dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/textResult"
+        android:text="Result will appear here"
+        android:textSize="20sp"
+        android:layout_marginTop="30dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
+
+
+
+package com.example.currencyconverter;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.TextView;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText inputAmount;
+    Spinner spinnerFrom, spinnerTo;
+    Button btnConvert;
+    TextView textResult;
+
+    String[] currencies = {"USD", "INR", "EUR"};
+
+    // sample conversion rates
+    double USD_TO_INR = 83.0;
+    double INR_TO_USD = 0.012;
+    double EUR_TO_INR = 90.0;
+    double INR_TO_EUR = 0.011;
+    double USD_TO_EUR = 0.92;
+    double EUR_TO_USD = 1.08;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        inputAmount = findViewById(R.id.inputAmount);
+        spinnerFrom = findViewById(R.id.spinnerFrom);
+        spinnerTo = findViewById(R.id.spinnerTo);
+        btnConvert = findViewById(R.id.btnConvert);
+        textResult = findViewById(R.id.textResult);
+
+        ArrayAdapter<String> adapter =
+                new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, currencies);
+
+        spinnerFrom.setAdapter(adapter);
+        spinnerTo.setAdapter(adapter);
+
+        btnConvert.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                String amountStr = inputAmount.getText().toString();
+
+                if (amountStr.isEmpty()) {
+                    textResult.setText("Please enter amount!");
+                    return;
+                }
+
+                double amount = Double.parseDouble(amountStr);
+                String from = spinnerFrom.getSelectedItem().toString();
+                String to = spinnerTo.getSelectedItem().toString();
+
+                double result = convertCurrency(from, to, amount);
+                textResult.setText(amount + " " + from + " = " + result + " " + to);
+            }
+        });
+    }
+
+    private double convertCurrency(String from, String to, double amount) {
+
+        if (from.equals("USD") && to.equals("INR")) return amount * USD_TO_INR;
+        if (from.equals("INR") && to.equals("USD")) return amount * INR_TO_USD;
+
+        if (from.equals("EUR") && to.equals("INR")) return amount * EUR_TO_INR;
+        if (from.equals("INR") && to.equals("EUR")) return amount * INR_TO_EUR;
+
+        if (from.equals("USD") && to.equals("EUR")) return amount * USD_TO_EUR;
+        if (from.equals("EUR") && to.equals("USD")) return amount * EUR_TO_USD;
+
+        return amount; // same currency
+    }
+}
+
+
+
+
+Celcius to  Fahrenheit conversion
+--------------------------------------------------------------------------------------------------------------------------------------
+
+mainActivity
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Enter the celcius to convert"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.221" />
+
+    <EditText
+        android:id="@+id/editTextText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="text"
+        android:hint="Enter the value"
+        app:layout_constraintBottom_toTopOf="@+id/button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView"
+        app:layout_constraintVertical_bias="0.5" />
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="send for conversion"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.5" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+MainAvtivity.java
+
+package com.example.intent1;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        EditText ed1 = findViewById(R.id.editTextText);
+        Button b1 =findViewById(R.id.button);
+        b1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                int cel_val = Integer.parseInt(ed1.getText().toString());
+                Intent i = new Intent(MainActivity.this, second.class);
+                i.putExtra("celcius",cel_val);
+                startActivity(i);
+            }
+        });
+
+    }
+}
+
+
+SecondActivity.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".second">
+
+    <TextView
+        android:id="@+id/result"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="RESULT"
+        app:layout_constraintBottom_toTopOf="@+id/resultbtn"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView3"
+        app:layout_constraintVertical_bias="0.5" />
+
+    <Button
+        android:id="@+id/resultbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Convert"
+        app:layout_constraintBottom_toTopOf="@+id/backbtn"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/result"
+        app:layout_constraintVertical_bias="0.5" />
+
+    <Button
+        android:id="@+id/backbtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.5" />
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="second page"
+        app:layout_constraintBottom_toTopOf="@+id/result"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.5" />
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+secondActivity.java
+
+package com.example.intent1;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class second extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_second);
+        Button b1 =findViewById(R.id.backbtn);
+        Button convert = findViewById(R.id.resultbtn);
+        TextView result= findViewById(R.id.result);
+        b1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(second.this, MainActivity.class);
+                startActivity(i);
+            }
+        });
+        convert.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                Intent i2 = getIntent();
+                int passedvalue = i2.getIntExtra("celcius",0);
+                double celcius  = Double.valueOf(passedvalue);
+                double Fahrenheit = (celcius*9/5)+32;
+                result.setText("Result:"+Fahrenheit);
+            }
+        });
+    }
+}
+
+
+
+Table
+--------------------------------------------------------------------------------------------------------------------------------------
+
+<?xml version="1.0" encoding="utf-8"?>
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:padding="15dp"
+    android:stretchColumns="*"
+    android:layout_marginTop="100dp">
+
+        <!--    first row-->
+        <TableRow>
+            <Button
+                android:id="@+id/b1r1"
+                android:layout_span="3"
+                android:text="Row1" />
+        </TableRow>
+
+        <TableRow>
+            <Button
+                android:id="@+id/b2r2"
+                android:text="Row2" />
+
+            <Button
+                android:id="@+id/b3r2"
+                android:layout_span="2"
+                android:text="Row2" />
+        </TableRow>
+
+        <TableRow>
+
+            <Button
+                android:id="@+id/b4r3"
+                android:text="Row3" />
+
+            <Button
+                android:id="@+id/b5r3"
+                android:text="Row3" />
+
+            <Button
+                android:id="@+id/b6r3"
+                android:text="Row3" />
+        </TableRow>
+
+        <TableRow>
+            <Button
+                android:id="@+id/b7r4"
+                android:layout_span="3"
+                android:text="Row4" />
+        </TableRow>
+
+
+    <TableRow android:padding="60dp">
+        <TextView
+            android:id="@+id/result"
+            android:layout_span="3"
+            android:text="RESULT"/>
+    </TableRow>
+    </TableLayout>
+
+
+
+Java code
+
+
+package com.example.table;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        Button r1c1 = findViewById(R.id.b1r1);
+        Button r2c1 = findViewById(R.id.b2r2);
+        Button r2c2 = findViewById(R.id.b3r2);
+        Button r3c1 = findViewById(R.id.b4r3);
+        Button r3c2 = findViewById(R.id.b5r3);
+        Button r3c3 = findViewById(R.id.b6r3);
+        Button r4c1 = findViewById(R.id.b7r4);
+        TextView result= findViewById(R.id.result);
+
+        r1c1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                result.setText("Row 1 Button 1 Selected!!!");
+            }
+        });
+        r2c1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                result.setText("Row 2 Button 1 Selected!!!");
+            }
+        });
+        r2c2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                result.setText("Row 2 Button 2 Selected!!!");
+            }
+        });
+        r3c1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                result.setText("Row 3 Button 1 Selected!!!");
+            }
+        });
+        r3c2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                result.setText("Row 3 Button 2 Selected!!!");
+            }
+        });
+        r3c3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                result.setText("Row 3 Button 3 Selected!!!");
+            }
+        });
+        r4c1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                result.setText("Row 4 Button 1 Selected!!!");
+            }
+        });
+    }
+}
+
+
+waterBill
+--------------------------------------------------------------------------------------------------------------------------
+
+----activity_main.xml-----
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/edtUnits"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Units Consumed"
+        android:inputType="number" />
+
+    <Button
+        android:id="@+id/btnCalculate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Calculate Water Bill"
+        android:layout_marginTop="20dp" />
+
+</LinearLayout>
+
+----MainActivity.java-----
+
+package com.example.waterbillintent;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText edtUnits;
+    Button btnCalculate;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        edtUnits = findViewById(R.id.edtUnits);
+        btnCalculate = findViewById(R.id.btnCalculate);
+
+        btnCalculate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String units = edtUnits.getText().toString();
+
+                if (units.isEmpty()) {
+                    edtUnits.setError("Enter units");
+                    return;
+                }
+
+                Intent i = new Intent(MainActivity.this, SecondActivity.class);
+                i.putExtra("units", units);
+                startActivity(i);
+            }
+        });
+    }
+}
+
+
+---activity_second.xml-----
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/txtResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:text="Total Bill:"
+        android:layout_marginTop="20dp" />
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        android:layout_marginTop="30dp"/>
+</LinearLayout>
+
+
+------SecondActivity.java------
+
+package com.example.waterbillintent;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+
+public class SecondActivity extends AppCompatActivity {
+
+    TextView txtResult;
+    Button btnBack;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_second);
+
+        txtResult = findViewById(R.id.txtResult);
+        btnBack = findViewById(R.id.btnBack);
+
+        // Get units from intent
+        String unitStr = getIntent().getStringExtra("units");
+        int units = Integer.parseInt(unitStr);
+
+        int bill = 0;
+
+        // Water bill calculation
+        if (units <= 100) {
+            bill = units * 5;
+        }
+        else if (units <= 250) {
+            bill = (100 * 5) + ((units - 100) * 10);
+        }
+        else {
+            bill = (100 * 5) + (150 * 10) + ((units - 250) * 20);
+        }
+
+        // Add meter charge
+        bill = bill + 75;
+
+        txtResult.setText("Total Water Bill = ₹" + bill);
+
+        // Back button
+        btnBack.setOnClickListener(v -> {
+            Intent i = new Intent(SecondActivity.this, MainActivity.class);
+            startActivity(i);
+            finish();
+        });
+    }
+}
+
+
+Temprature
+
+------------------------------------------------------------------------------------------------------------------------------
+
+
+-----activity_main.xml--------
+
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/edtTemp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Temperature"
+        android:inputType="numberDecimal" />
+
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="20dp">
+
+        <RadioButton
+            android:id="@+id/rbCtoF"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Celsius to Fahrenheit" />
+
+        <RadioButton
+            android:id="@+id/rbFtoC"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Fahrenheit to Celsius" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnConvert"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Convert"
+        android:layout_marginTop="20dp" />
+
+</LinearLayout>
+
+
+
+
+
+
+
+
+---------MainActivity.java------------
+
+
+
+
+
+
+package com.example.tempconverter;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText edtTemp;
+    RadioGroup radioGroup;
+    RadioButton rbCtoF, rbFtoC;
+    Button btnConvert;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        edtTemp = findViewById(R.id.edtTemp);
+        radioGroup = findViewById(R.id.radioGroup);
+        rbCtoF = findViewById(R.id.rbCtoF);
+        rbFtoC = findViewById(R.id.rbFtoC);
+        btnConvert = findViewById(R.id.btnConvert);
+
+        btnConvert.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String temp = edtTemp.getText().toString();
+
+                if (temp.isEmpty()) {
+                    edtTemp.setError("Enter a value");
+                    return;
+                }
+
+                // Determine which radio button is checked
+                String mode = rbCtoF.isChecked() ? "CtoF" : "FtoC";
+
+                Intent i = new Intent(MainActivity.this, SecondActivity.class);
+                i.putExtra("temp", temp);
+                i.putExtra("mode", mode);
+
+                startActivity(i);
+            }
+        });
+    }
+}
+
+
+
+
+----------activtiy_second.xml------------
+
+
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/txtResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Result:"
+        android:textSize="22sp"
+        android:layout_marginTop="20dp" />
+
+</LinearLayout>
+
+
+
+
+
+
+
+------------SecondActivity.java------------
+
+
+
+
+package com.example.tempconverter;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class SecondActivity extends AppCompatActivity {
+
+    TextView txtResult;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_second);
+
+        txtResult = findViewById(R.id.txtResult);
+
+        String tempStr = getIntent().getStringExtra("temp");
+        String mode = getIntent().getStringExtra("mode");
+
+        double input = Double.parseDouble(tempStr);
+        double result;
+
+        if (mode.equals("CtoF")) {
+            // C → F : (C × 9/5) + 32
+            result = (input * 9 / 5) + 32;
+        } else {
+            // F → C : (F - 32) × 5/9
+            result = (input - 32) * 5 / 9;
+        }
+
+        txtResult.setText("Converted Value: " + result);
+
+        Toast.makeText(this, "Result: " + result, Toast.LENGTH_LONG).show();
+    }
+}
+
+
+student grade
+
+----------------------------------------------------------------------------------------------------------------------------------------
+-----activity_main.xml--------
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp"
+    android:orientation="vertical">
+
+    <TextView
+        android:text="Enter Subject Marks"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <EditText
+        android:id="@+id/etMark1"
+        android:hint="Subject 1 Marks"
+        android:inputType="number"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="15dp"/>
+
+    <EditText
+        android:id="@+id/etMark2"
+        android:hint="Subject 2 Marks"
+        android:inputType="number"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="15dp"/>
+
+    <EditText
+        android:id="@+id/etMark3"
+        android:hint="Subject 3 Marks"
+        android:inputType="number"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"/>
+
+    <Button
+        android:id="@+id/btnResult"
+        android:text="Show Result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
+
+
+
+
+----MainActivity.java-------
+
+
+
+package com.example.studentmark;   // change if your package is different
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText etMark1, etMark2, etMark3;
+    Button btnResult;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etMark1 = findViewById(R.id.etMark1);
+        etMark2 = findViewById(R.id.etMark2);
+        etMark3 = findViewById(R.id.etMark3);
+        btnResult = findViewById(R.id.btnResult);
+
+        btnResult.setOnClickListener(v -> {
+            String s1 = etMark1.getText().toString().trim();
+            String s2 = etMark2.getText().toString().trim();
+            String s3 = etMark3.getText().toString().trim();
+
+            if (s1.isEmpty() || s2.isEmpty() || s3.isEmpty()) {
+                Toast.makeText(this, "Enter all three marks", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            int m1 = Integer.parseInt(s1);
+            int m2 = Integer.parseInt(s2);
+            int m3 = Integer.parseInt(s3);
+
+            Intent i = new Intent(MainActivity.this, ResultActivity.class);
+            i.putExtra("m1", m1);
+            i.putExtra("m2", m2);
+            i.putExtra("m3", m3);
+            startActivity(i);
+        });
+    }
+}
+
+
+
+
+
+-----activity_result.xml-------
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:text="Student Result"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/tvTotal"
+        android:text="Total: "
+        android:textSize="18sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"/>
+
+    <TextView
+        android:id="@+id/tvAverage"
+        android:text="Average: "
+        android:textSize="18sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"/>
+
+    <TextView
+        android:id="@+id/tvGrade"
+        android:text="Grade: "
+        android:textSize="18sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"/>
+
+    <Button
+        android:id="@+id/btnClear"
+        android:text="Clear"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
+
+
+
+-----ResultActivity.java-----
+
+
+package com.example.studentmark;   // change if needed
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class ResultActivity extends AppCompatActivity {
+
+    TextView tvTotal, tvAverage, tvGrade;
+    Button btnClear;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_result);
+
+        tvTotal = findViewById(R.id.tvTotal);
+        tvAverage = findViewById(R.id.tvAverage);
+        tvGrade = findViewById(R.id.tvGrade);
+        btnClear = findViewById(R.id.btnClear);
+
+        // Get marks from Intent
+        int m1 = getIntent().getIntExtra("m1", 0);
+        int m2 = getIntent().getIntExtra("m2", 0);
+        int m3 = getIntent().getIntExtra("m3", 0);
+
+        int total = m1 + m2 + m3;
+        float avg = total / 3f;
+
+        String grade;
+        if (avg >= 90)      grade = "A+";
+        else if (avg >= 80) grade = "A";
+        else if (avg >= 70) grade = "B";
+        else if (avg >= 60) grade = "C";
+        else                grade = "Fail";
+
+        tvTotal.setText("Total: " + total);
+        tvAverage.setText("Average: " + avg);
+        tvGrade.setText("Grade: " + grade);
+
+        // CLEAR BUTTON – no menu
+        btnClear.setOnClickListener(v -> {
+            tvTotal.setText("");
+            tvAverage.setText("");
+            tvGrade.setText("");
+            Toast.makeText(ResultActivity.this, "Cleared", Toast.LENGTH_SHORT).show();
+        });
+    }
+}
+
+
+
+currency
+----------------------------------------------------------------------------------------------------------------------------------------
+----activity_main.xml----
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/edtInr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Amount in INR"
+        android:inputType="numberDecimal" />
+
+    <Button
+        android:id="@+id/btnConvert"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Convert to USD"
+        android:layout_marginTop="20dp" />
+
+    <Button
+        android:id="@+id/btnReset"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Reset"
+        android:layout_marginTop="20dp" />
+
+    <TextView
+        android:id="@+id/txtResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Converted Value:"
+        android:textSize="20sp"
+        android:layout_marginTop="20dp" />
+
+</LinearLayout>
+
+
+----MainActivity.java-----
+
+package com.example.currencyconverter;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText edtInr;
+    Button btnConvert, btnReset;
+    TextView txtResult;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        edtInr = findViewById(R.id.edtInr);
+        btnConvert = findViewById(R.id.btnConvert);
+        btnReset = findViewById(R.id.btnReset);
+        txtResult = findViewById(R.id.txtResult);
+
+        // Convert Button
+        btnConvert.setOnClickListener(v -> {
+            String inrStr = edtInr.getText().toString();
+
+            if (inrStr.isEmpty()) {
+                edtInr.setError("Enter amount");
+                return;
+            }
+
+            double inr = Double.parseDouble(inrStr);
+            double usd = inr / 83.0; // Conversion
+
+            txtResult.setText("Converted Value: $" + usd);
+
+            Toast.makeText(MainActivity.this,
+                    "Converted Value: $" + usd,
+                    Toast.LENGTH_LONG).show();
+        });
+
+        // Reset Button
+        btnReset.setOnClickListener(v -> {
+            edtInr.setText("");
+            txtResult.setText("Converted Value:");
+
+            Toast.makeText(MainActivity.this,
+                    "All cleared.",
+                    Toast.LENGTH_SHORT).show();
+        });
+    }
+}
+
+
+
+Frame table
+------------------------------------------------------------------------------------------------------------------------------------------
+
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/frameRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- A small result TextView at top -->
+    <TextView
+        android:id="@+id/tvResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Click any button"
+        android:textSize="18sp"
+        android:padding="8dp" />
+
+    <!-- Vertical container for rows of buttons -->
+    <LinearLayout
+        android:id="@+id/rowsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_marginTop="48dp"
+        android:gravity="center"
+        android:weightSum="3">
+
+        <!-- Row 1: 1 button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btn_row1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Row1 Button"
+                android:onClick="onRowClick"
+                android:tag="1" />
+        </LinearLayout>
+
+        <!-- Row 2: 3 buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <Button
+                android:id="@+id/btn_row2_a"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="R2 - A"
+                android:onClick="onRowClick"
+                android:tag="2" />
+
+            <Button
+                android:id="@+id/btn_row2_b"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="R2 - B"
+                android:onClick="onRowClick"
+                android:tag="2" />
+
+            <Button
+                android:id="@+id/btn_row2_c"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="R2 - C"
+                android:onClick="onRowClick"
+                android:tag="2" />
+        </LinearLayout>
+
+        <!-- Row 3: 2 buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btn_row3_a"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="R3 - A"
+                android:onClick="onRowClick"
+                android:tag="3" />
+
+            <Button
+                android:id="@+id/btn_row3_b"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="R3 - B"
+                android:onClick="onRowClick"
+                android:tag="3" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</FrameLayout>
+
+
+package com.example.yourapp; // change to your package
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    private TextView tvResult;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        tvResult = findViewById(R.id.tvResult);
+    }
+
+    // This method is referenced from android:onClick in XML
+    public void onRowClick(View view) {
+        Object tag = view.getTag();
+        String rowText = (tag != null) ? tag.toString() : "unknown";
+        String message = "You clicked row " + rowText;
+
+        // Show a Toast
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+
+        // Also update the TextView at top
+        tvResult.setText(message);
+    }
+}
+
+life cycle
+---------------------------------------------------------------------------------------------------------------------------------------
+
+package com.example.lifecycleexample;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.TextView;
+
+public class MainActivity extends AppCompatActivity {
+
+    TextView txt;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        txt = findViewById(R.id.textView);
+
+        Log.d("LIFECYCLE", "onCreate Called");
+        txt.append("\nonCreate Called");
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d("LIFECYCLE", "onStart Called");
+        txt.append("\nonStart Called");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d("LIFECYCLE", "onResume Called");
+        txt.append("\nonResume Called");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Log.d("LIFECYCLE", "onPause Called");
+        txt.append("\nonPause Called");
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d("LIFECYCLE", "onStop Called");
+        txt.append("\nonStop Called");
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        Log.d("LIFECYCLE", "onRestart Called");
+        txt.append("\nonRestart Called");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d("LIFECYCLE", "onDestroy Called");
+        txt.append("\nonDestroy Called");
+    }
+}
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Activity Lifecycle Output:"
+        android:textSize="18sp" />
+
+</LinearLayout>
+
