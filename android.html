@@ -1386,3 +1386,882 @@ public class MainActivity extends AppCompatActivity {
 
 </LinearLayout>
 
+calculator
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#FFF"
+    >
+
+    <!-- Display -->
+    <TextView
+        android:id="@+id/tvDisplay"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.0"
+        android:gravity="end|bottom"
+        android:text="0"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        android:padding="12dp"
+        android:ellipsize="start"
+        android:singleLine="true"
+        android:background="@android:color/transparent"
+        />
+
+    <!-- Buttons -->
+    <GridLayout
+        android:id="@+id/grid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:rowCount="5"
+        android:columnCount="4"
+        android:useDefaultMargins="true"
+        android:alignmentMode="alignMargins">
+
+        <!-- Row 1: C, ←, %, ÷ -->
+        <Button
+            android:id="@+id/btnClear"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:text="C" />
+
+        <Button
+            android:id="@+id/btnBack"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:text="⌫" />
+
+        <Button
+            android:id="@+id/btnPercent"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:text="%" />
+
+        <Button
+            android:id="@+id/btnDivide"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnWeight="1"
+            android:text="÷" />
+
+        <!-- Row 2 -->
+        <Button android:id="@+id/btn7" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="7" />
+        <Button android:id="@+id/btn8" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="8" />
+        <Button android:id="@+id/btn9" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="9" />
+        <Button android:id="@+id/btnMultiply" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="×" />
+
+        <!-- Row 3 -->
+        <Button android:id="@+id/btn4" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="4" />
+        <Button android:id="@+id/btn5" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="5" />
+        <Button android:id="@+id/btn6" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="6" />
+        <Button android:id="@+id/btnMinus" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="−" />
+
+        <!-- Row 4 -->
+        <Button android:id="@+id/btn1" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="1" />
+        <Button android:id="@+id/btn2" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="2" />
+        <Button android:id="@+id/btn3" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="3" />
+        <Button android:id="@+id/btnPlus" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="+" />
+
+        <!-- Row 5: 0, ., = (0 spans two columns) -->
+        <Button
+            android:id="@+id/btn0"
+            style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_columnSpan="2"
+            android:layout_columnWeight="2"
+            android:text="0" />
+
+        <Button android:id="@+id/btnDot" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="." />
+
+        <Button android:id="@+id/btnEquals" style="?android:attr/buttonStyleSmall"
+            android:layout_width="0dp" android:layout_height="64dp" android:layout_columnWeight="1" android:text="=" />
+
+    </GridLayout>
+
+</LinearLayout>
+
+
+
+
+package com.example.calculator;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+import java.text.DecimalFormat;
+
+public class MainActivity extends AppCompatActivity implements View.OnClickListener {
+
+    private TextView tvDisplay;
+    private String currentInput = "";
+    private Double operand = null;
+    private String pendingOp = "";
+    private boolean lastWasEquals = false;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+		// Display
+        tvDisplay = findViewById(R.id.tvDisplay);
+
+        // Number buttons and dot
+        int[] numIds = {R.id.btn0, R.id.btn1, R.id.btn2, R.id.btn3, R.id.btn4, R.id.btn5, R.id.btn6, R.id.btn7, R.id.btn8, R.id.btn9, R.id.btnDot};
+        for (int id : numIds) {
+            findViewById(id).setOnClickListener(this);
+        }
+
+        // Operator buttons
+        int[] opIds = {R.id.btnPlus, R.id.btnMinus, R.id.btnMultiply, R.id.btnDivide};
+        for (int id : opIds) {
+            findViewById(id).setOnClickListener(this);
+        }
+
+        // Other controls
+        findViewById(R.id.btnClear).setOnClickListener(this);
+        findViewById(R.id.btnBack).setOnClickListener(this);
+        findViewById(R.id.btnEquals).setOnClickListener(this);
+        findViewById(R.id.btnPercent).setOnClickListener(this);
+
+        // init display
+        updateDisplay("0");
+    }
+
+    @Override
+    public void onClick(View v) {
+        int id = v.getId();
+
+        switch (id) {
+            // digits
+            case R.id.btn0: case R.id.btn1: case R.id.btn2: case R.id.btn3: case R.id.btn4:
+            case R.id.btn5: case R.id.btn6: case R.id.btn7: case R.id.btn8: case R.id.btn9:
+                String d = ((Button)v).getText().toString();
+                inputDigit(d);
+                break;
+
+            case R.id.btnDot:
+                inputDot();
+                break;
+
+            case R.id.btnPlus:
+            case R.id.btnMinus:
+            case R.id.btnMultiply:
+            case R.id.btnDivide:
+                String op = ((Button)v).getText().toString();
+                inputOperator(op);
+                break;
+
+            case R.id.btnClear:
+                clearAll();
+                break;
+
+            case R.id.btnBack:
+                backspace();
+                break;
+
+            case R.id.btnEquals:
+                calculateEquals();
+                break;
+
+            case R.id.btnPercent:
+                applyPercent();
+                break;
+        }
+    }
+
+    private void inputDigit(String d) {
+        if (lastWasEquals) {
+            // start fresh after equals
+            currentInput = "";
+            pendingOp = "";
+            operand = null;
+            lastWasEquals = false;
+        }
+        // avoid leading zeros (but allow "0." and "0")
+        if (currentInput.equals("0")) {
+            currentInput = d;
+        } else {
+            currentInput += d;
+        }
+        updateDisplay(currentInput);
+    }
+
+    private void inputDot() {
+        if (lastWasEquals) {
+            currentInput = "0";
+            lastWasEquals = false;
+        }
+        if (currentInput.contains(".")) return;
+        if (currentInput.isEmpty()) currentInput = "0.";
+        else currentInput += ".";
+        updateDisplay(currentInput);
+    }
+
+    private void inputOperator(String opSymbol) {
+        // Map ×/÷ to standard tokens, keep display symbol as-is
+        String opToken = opSymbol;
+        // If no current input but operand exists, replace operator
+        if (currentInput.isEmpty()) {
+            if (operand != null) {
+                pendingOp = opToken;
+            }
+            return;
+        }
+        try {
+            double value = Double.parseDouble(currentInput);
+            if (operand == null) {
+                operand = value;
+            } else {
+                operand = performOperation(operand, value, pendingOp);
+            }
+            pendingOp = opToken;
+            currentInput = "";
+            updateDisplay(formatDouble(operand));
+        } catch (NumberFormatException e) {
+            showError("Invalid number");
+        }
+    }
+
+    private void calculateEquals() {
+        if (currentInput.isEmpty() && pendingOp.isEmpty()) {
+            // nothing to do
+            return;
+        }
+        try {
+            double result;
+            if (operand == null) {
+                // only have current input
+                result = currentInput.isEmpty() ? 0 : Double.parseDouble(currentInput);
+            } else {
+                double right = currentInput.isEmpty() ? operand : Double.parseDouble(currentInput);
+                result = performOperation(operand, right, pendingOp);
+            }
+            updateDisplay(formatDouble(result));
+            // prepare for next input
+            operand = result;
+            currentInput = "";
+            pendingOp = "";
+            lastWasEquals = true;
+        } catch (NumberFormatException e) {
+            showError("Invalid number");
+        } catch (ArithmeticException e) {
+            showError(e.getMessage());
+        }
+    }
+
+    private double performOperation(Double left, Double right, String op) {
+        if (op == null || op.isEmpty()) return right;
+        switch (op) {
+            case "+":
+                return left + right;
+            case "−": // note: minus sign in XML
+            case "-":
+                return left - right;
+            case "×":
+            case "*":
+                return left * right;
+            case "÷":
+            case "/":
+                if (right == 0.0) throw new ArithmeticException("Cannot divide by zero");
+                return left / right;
+            default:
+                return right;
+        }
+    }
+
+    private void applyPercent() {
+        try {
+            if (!currentInput.isEmpty()) {
+                double val = Double.parseDouble(currentInput) / 100.0;
+                currentInput = formatDouble(val);
+                updateDisplay(currentInput);
+            } else if (operand != null) {
+                operand = operand / 100.0;
+                updateDisplay(formatDouble(operand));
+            }
+        } catch (NumberFormatException e) {
+            showError("Invalid number");
+        }
+    }
+
+    private void clearAll() {
+        currentInput = "";
+        operand = null;
+        pendingOp = "";
+        lastWasEquals = false;
+        updateDisplay("0");
+    }
+
+    private void backspace() {
+        if (!currentInput.isEmpty()) {
+            currentInput = currentInput.substring(0, currentInput.length() - 1);
+            if (currentInput.isEmpty()) updateDisplay("0");
+            else updateDisplay(currentInput);
+        } else {
+            // if nothing, clear operand
+            operand = null;
+            pendingOp = "";
+            updateDisplay("0");
+        }
+    }
+
+    private void updateDisplay(String text) {
+        tvDisplay.setText(text);
+    }
+
+    private String formatDouble(double value) {
+        // Remove trailing .0 when possible
+        if (Math.floor(value) == value) {
+            // integer
+            return String.valueOf((long) value);
+        } else {
+            // limited decimals
+            DecimalFormat df = new DecimalFormat("#.########");
+            return df.format(value);
+        }
+    }
+
+    private void showError(String msg) {
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+        updateDisplay("Error");
+        // reset
+        currentInput = "";
+        operand = null;
+        pendingOp = "";
+    }
+}
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+fibinocci
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Fibonacci Generator"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingBottom="12dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <EditText
+            android:id="@+id/etInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Enter n (e.g. 10)"
+            android:inputType="number"
+            android:maxLines="1"
+            android:padding="12dp"/>
+
+        <Button
+            android:id="@+id/btnGenerate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Generate"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+    <CheckBox
+        android:id="@+id/cbShowSequence"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Show full sequence"
+        android:checked="true"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Result area -->
+    <TextView
+        android:id="@+id/tvResultLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Result:"
+        android:textStyle="bold"
+        android:layout_marginTop="12dp"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingTop="8dp">
+
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enter n and tap Generate"
+            android:textSize="16sp"/>
+    </ScrollView>
+
+</LinearLayout>
+
+
+
+package com.example.fibonacci;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.List;
+
+public class MainActivity extends AppCompatActivity {
+
+    private EditText etInput;
+    private Button btnGenerate;
+    private TextView tvResult;
+    private CheckBox cbShowSequence;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+		etInput = findViewById(R.id.etInput);
+        btnGenerate = findViewById(R.id.btnGenerate);
+        tvResult = findViewById(R.id.tvResult);
+        cbShowSequence = findViewById(R.id.cbShowSequence);
+
+        btnGenerate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                generateFibonacci();
+            }
+        });
+    }
+
+    private void generateFibonacci() {
+        String s = etInput.getText().toString().trim();
+        if (s.isEmpty()) {
+            showToast("Please enter a value for n");
+            return;
+        }
+
+        int n;
+        try {
+            n = Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            showToast("Please enter a valid integer");
+            return;
+        }
+
+        if (n < 0) {
+            showToast("Please enter a non-negative integer");
+            return;
+        }
+        // Guard: prevent extremely large n that would be slow or produce huge text
+        if (n > 5000) { // you can change this limit; BigInteger handles values but UI may freeze
+            showToast("n is too large (max 5000). Choose a smaller n.");
+            return;
+        }
+
+        // Compute nth Fibonacci and optionally the full sequence
+        if (cbShowSequence.isChecked()) {
+            List<BigInteger> seq = fibSequenceUpTo(n);
+            StringBuilder sb = new StringBuilder();
+            sb.append("n = ").append(n).append("\n\n");
+            if (seq.isEmpty()) {
+                sb.append("Sequence: ").append("0");
+            } else {
+                sb.append("Sequence (0..n):\n");
+                for (int i = 0; i < seq.size(); i++) {
+                    sb.append(i).append(": ").append(seq.get(i));
+                    if (i != seq.size() - 1) sb.append(", ");
+                    // Make readable: break line after some items
+                    if ((i + 1) % 10 == 0) sb.append("\n");
+                }
+            }
+            sb.append("\n\n");
+            BigInteger nth = (n == 0) ? BigInteger.ZERO : seq.get(n);
+            sb.append("Fibonacci(").append(n).append(") = ").append(nth);
+            tvResult.setText(sb.toString());
+        } else {
+            BigInteger nth = fib(n);
+            tvResult.setText("Fibonacci(" + n + ") = " + nth);
+        }
+    }
+
+    // iterative O(n) using BigInteger
+    private BigInteger fib(int n) {
+        if (n == 0) return BigInteger.ZERO;
+        if (n == 1) return BigInteger.ONE;
+        BigInteger a = BigInteger.ZERO;
+        BigInteger b = BigInteger.ONE;
+        for (int i = 2; i <= n; i++) {
+            BigInteger next = a.add(b);
+            a = b;
+            b = next;
+        }
+        return b;
+    }
+
+    // returns list of Fibonacci numbers from F(0) to F(n) inclusive
+    private List<BigInteger> fibSequenceUpTo(int n) {
+        List<BigInteger> seq = new ArrayList<>();
+        if (n < 0) return seq;
+        seq.add(BigInteger.ZERO); // F(0)
+        if (n == 0) return seq;
+        seq.add(BigInteger.ONE);  // F(1)
+        for (int i = 2; i <= n; i++) {
+            BigInteger next = seq.get(i - 1).add(seq.get(i - 2));
+            seq.add(next);
+        }
+        return seq;
+    }
+
+    private void showToast(String msg) {
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+    }
+}
+currency
+            ------------------------------------------------------------------------------------
+            activity_main.xml — UI for input
+
+activity_result.xml — UI to show conversion result
+
+MainActivity.java — conversion logic + creating Intent
+
+ResultActivity.java — receives Intent & displays result
+
+AndroidManifest.xml entry (add ResultActivity)
+
+            
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical">
+
+      <TextView
+          android:id="@+id/tvResultTitle"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="Conversion Result"
+          android:textSize="22sp"
+          android:textStyle="bold"
+          android:gravity="center"/>
+
+      <TextView
+          android:id="@+id/tvConverted"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:textSize="18sp"
+          android:paddingTop="20dp"/>
+
+      <TextView
+          android:id="@+id/tvDetails"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:textSize="14sp"
+          android:paddingTop="12dp"/>
+
+      <Button
+          android:id="@+id/btnClose"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="Close"
+          android:layout_marginTop="20dp"/>
+
+  </LinearLayout>
+</ScrollView>
+
+res
+          <?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical">
+
+      <TextView
+          android:id="@+id/tvResultTitle"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="Conversion Result"
+          android:textSize="22sp"
+          android:textStyle="bold"
+          android:gravity="center"/>
+
+      <TextView
+          android:id="@+id/tvConverted"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:textSize="18sp"
+          android:paddingTop="20dp"/>
+
+      <TextView
+          android:id="@+id/tvDetails"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:textSize="14sp"
+          android:paddingTop="12dp"/>
+
+      <Button
+          android:id="@+id/btnClose"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="Close"
+          android:layout_marginTop="20dp"/>
+
+  </LinearLayout>
+</ScrollView>
+
+          
+package com.example.currencyconverter;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.HashMap;
+import java.util.Map;
+
+public class MainActivity extends AppCompatActivity {
+
+    private EditText etAmount;
+    private Spinner spinnerFrom, spinnerTo;
+    private Button btnConvert;
+    private TextView tvQuickResult;
+
+    // We'll store rates relative to USD. (Example static rates.)
+    // For real apps, fetch live rates from an API.
+    private final Map<String, BigDecimal> ratesToUSD = new HashMap<>();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+		etAmount = findViewById(R.id.etAmount);
+        spinnerFrom = findViewById(R.id.spinnerFrom);
+        spinnerTo = findViewById(R.id.spinnerTo);
+        btnConvert = findViewById(R.id.btnConvert);
+        tvQuickResult = findViewById(R.id.tvQuickResult);
+
+        // Populate example currencies
+        final String[] currencies = new String[]{"USD", "EUR", "INR", "GBP", "JPY", "AUD", "CAD"};
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, currencies);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerFrom.setAdapter(adapter);
+        spinnerTo.setAdapter(adapter);
+
+        // Example static rates (1 unit of currency -> USD)
+        // These are sample values. Replace with live data when needed.
+        ratesToUSD.put("USD", new BigDecimal("1.0"));
+        ratesToUSD.put("EUR", new BigDecimal("1.08")); // 1 EUR = 1.08 USD
+        ratesToUSD.put("INR", new BigDecimal("0.012")); // 1 INR = 0.012 USD
+        ratesToUSD.put("GBP", new BigDecimal("1.25"));
+        ratesToUSD.put("JPY", new BigDecimal("0.0067"));
+        ratesToUSD.put("AUD", new BigDecimal("0.66"));
+        ratesToUSD.put("CAD", new BigDecimal("0.73"));
+
+        btnConvert.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                attemptConvertAndOpenResult();
+            }
+        });
+    }
+
+    private void attemptConvertAndOpenResult() {
+        String amtStr = etAmount.getText().toString().trim();
+        if (amtStr.isEmpty()) {
+            Toast.makeText(this, "Enter an amount", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        BigDecimal amount;
+        try {
+            amount = new BigDecimal(amtStr);
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "Invalid amount", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String from = spinnerFrom.getSelectedItem().toString();
+        String to = spinnerTo.getSelectedItem().toString();
+
+        // Convert: amount_in_to = amount * (USD_per_from)^{-1} * (USD_per_to)
+        // Simpler: convert via USD: amountUSD = amount * rateFromToUSD
+        // then result = amountUSD / rateToToUSD? Actually since ratesToUSD gives 1 unit -> USD,
+        // amountInUSD = amount * rateFromToUSD
+        // amountInTarget = amountInUSD / rateTargetToUSD
+
+        BigDecimal rateFrom = ratesToUSD.get(from);
+        BigDecimal rateTo = ratesToUSD.get(to);
+
+        if (rateFrom == null || rateTo == null) {
+            Toast.makeText(this, "Rate missing for selected currency", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // amount in USD
+        BigDecimal amountUSD = amount.multiply(rateFrom);
+
+        // amount in target currency = amountUSD / rateTo
+        BigDecimal result = BigDecimal.ZERO;
+        try {
+            result = amountUSD.divide(rateTo, 6, RoundingMode.HALF_UP);
+        } catch (ArithmeticException e) {
+            // fallback
+            result = amountUSD.divide(rateTo, 6, RoundingMode.HALF_UP);
+        }
+
+        // Show a quick inline result
+        tvQuickResult.setText(String.format("%s %s = %s %s", amount.stripTrailingZeros().toPlainString(), from,
+                result.stripTrailingZeros().toPlainString(), to));
+
+        // Build Intent to open ResultActivity and pass extras
+        Intent intent = new Intent(MainActivity.this, ResultActivity.class);
+        intent.putExtra("amount", amount.toPlainString());
+        intent.putExtra("from", from);
+        intent.putExtra("to", to);
+        intent.putExtra("converted", result.toPlainString());
+        // You can also pass the rates or timestamp if needed
+        startActivity(intent);
+    }
+}
+
+
+
+
+
+package com.example.currencyconverter;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+import java.math.BigDecimal;
+
+public class ResultActivity extends AppCompatActivity {
+
+    private TextView tvConverted, tvDetails;
+    private Button btnClose;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_result);
+        tvConverted = findViewById(R.id.tvConverted);
+        tvDetails = findViewById(R.id.tvDetails);
+        btnClose = findViewById(R.id.btnClose);
+
+        // Read Intent extras
+        String amount = getIntent().getStringExtra("amount");
+        String from = getIntent().getStringExtra("from");
+        String to = getIntent().getStringExtra("to");
+        String converted = getIntent().getStringExtra("converted");
+
+        if (amount == null || from == null || to == null || converted == null) {
+            tvConverted.setText("Missing data");
+            tvDetails.setText("");
+        } else {
+            // For neat formatting, use BigDecimal for stripTrailingZeros
+            BigDecimal a = new BigDecimal(amount);
+            BigDecimal c = new BigDecimal(converted);
+
+            tvConverted.setText(a.stripTrailingZeros().toPlainString() + " " + from + " = " +
+                    c.stripTrailingZeros().toPlainString() + " " + to);
+
+            String details = "From: " + from + "\n" +
+                    "To: " + to + "\n" +
+                    "Original amount: " + a.stripTrailingZeros().toPlainString() + "\n" +
+                    "Converted amount: " + c.stripTrailingZeros().toPlainString() + "\n" +
+                    "Note: Rates shown in app are static sample rates. For live rates, fetch from an API.";
+            tvDetails.setText(details);
+        }
+
+        btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish(); // close this activity and return
+            }
+        });
+    }
+}
+
+
+
+            
+
